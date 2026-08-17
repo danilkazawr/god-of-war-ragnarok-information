@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>God of War — Ragnarök Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">GOW</div>
+        <ul class="nav-links">
+            <li><a href="#about">Об игре</a></li>
+            <li><a href="#realms">Миры</a></li>
+            <li><a href="#characters">Герои</a></li>
+            <li><a href="#arsenal">Арсенал</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="hero-content">
+            <span class="badge">Ragnarök Edition</span>
+            <h1>God of War</h1>
+            <p>Судьба ждёт в тенях Скандинавии</p>
+            <a href="#realms" class="btn">Исследовать миры</a>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section id="about" class="card fade-in">
+            <h2>О великом путешествии</h2>
+            <p>Оставив позади кровавое прошлое и месть богам Олимпа, Кратос живет как человек в царстве скандинавских богов и чудовищ. В этом суровом и беспощадном мире он должен не только бороться за выживание, но и научить этому своего сына Атрея, пытаясь не допустить повторения собственных ошибок.</p>
+        </section>
+
+        <!-- Интерактивная секция выбора миров -->
+        <section id="realms" class="card fade-in">
+            <h2>Девять Миров</h2>
+            <p>Выберите мир, чтобы узнать о нем подробнее:</p>
+            <div class="realms-selector">
+                <button class="realm-btn active" onclick="showRealm('midgard')">Мидгард</button>
+                <button class="realm-btn" onclick="showRealm('alfheim')">Альвхейм</button>
+                <button class="realm-btn" onclick="showRealm('muspelheim')">Муспельхейм</button>
+                <button class="realm-btn" onclick="showRealm('helheim')">Хельхейм</button>
+            </div>
+            <div id="realm-display" class="realm-info">
+                <h3 id="realm-title">Мидгард</h3>
+                <p id="realm-desc">Царство людей, покрытое вечной заснеженной зимой Фимбулвинтер. Здесь начинается путь Кратоса и Атрея.</p>
+            </div>
+        </section>
+
+        <section id="characters" class="card fade-in">
+            <h2>Главные герои</h2>
+            <div class="character-grid">
+                <div class="char-card">
+                    <div class="char-icon">⚔️</div>
+                    <h3>Кратос</h3>
+                    <p>Призрак Спарты, ставший богом войны. Учится быть отцом и контролировать свою ярость.</p>
+                </div>
+                <div class="char-card">
+                    <div class="char-icon">🏹</div>
+                    <h3>Атрей</h3>
+                    <p>Сын Кратоса, обладающий скрытой божественной силой и стремлением найти свой путь.</p>
+                </div>
+                <div class="char-card">
+                    <div class="char-icon">📜</div>
+                    <h3>Мимир</h3>
+                    <p>Самый умный человек из живущих, обладающий познаниями обо всех девяти мирах.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="arsenal" class="card fade-in">
+            <h2>Арсенал и боевая система</h2>
+            <div class="features-list">
+                <div class="feature-item">
+                    <span class="feature-tag">Оружие</span>
+                    <div>
+                        <strong>Топор Левиафан</strong>
+                        <p>Легендарный топор, наделенный магией льда, который можно метать и возвращать в руку по желанию.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-tag">Оружие</span>
+                    <div>
+                        <strong>Клинки Хаоса</strong>
+                        <p>Огненные клинки на цепях, напоминающие о темном прошлом Кратоса и сжигающие врагов.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-tag">Защита</span>
+                    <div>
+                        <strong>Щит Стража</strong>
+                        <p>Компактный щит, раскрывающийся мгновенно для парирования атак и сокрушительных ударов.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Неофициальный фан-сайт God of War. Создан исключительно в учебных целях.</p>
+    </footer>
+
+    <script>
+        const realmData = {
+            midgard: {
+                title: "Мидгард",
+                desc: "Царство людей, покрытое вечной заснеженной зимой Фимбулвинтер. Здесь начинается путь Кратоса и Атрея."
+            },
+            alfheim: {
+                title: "Альвхейм",
+                desc: "Родина светлых и темных эльфов, сражающихся за контроль над Светлым Источником."
+            },
+            muspelheim: {
+                title: "Муспельхейм",
+                desc: "Огненный мир, наполненный лавой, огненными великанами и суровыми боевыми испытаниями."
+            },
+            helheim: {
+                title: "Хельхейм",
+                desc: "Ледяное царство мертвых, где царит невыносимый холод и иллюзии прошлого."
+            }
+        };
+
+        function showRealm(key) {
+            document.querySelectorAll('.realm-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const display = document.getElementById('realm-display');
+            display.style.opacity = '0';
+
+            setTimeout(() => {
+                document.getElementById('realm-title').innerText = realmData[key].title;
+                document.getElementById('realm-desc').innerText = realmData[key].desc;
+                display.style.opacity = '1';
+            }, 200);
+        }
+    </script>
+</body>
+</html>
